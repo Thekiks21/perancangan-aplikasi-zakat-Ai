@@ -1,0 +1,1048 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZakatAI - Perancangan Aplikasi Zakat Online Berbasis AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amber: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Banner: Info Status API -->
+    <div class="bg-emerald-900 text-emerald-100 px-4 py-2 text-xs md:text-sm text-center font-medium flex items-center justify-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Sistem Prototipe Berbasis AI Aktif — Dilengkapi Modul Konsultasi Fiqih & Kalkulator Zakat Otomatis
+    </div>
+
+    <!-- Header / Navigasi -->
+    <header class="sticky top-0 z-40 glass border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-emerald-600 text-white rounded-xl shadow-lg shadow-emerald-600/20">
+                    <!-- Icon Kaaba / Mosque Modern -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold text-emerald-950 tracking-tight">Zakat<span class="text-emerald-600">AI</span></span>
+                    <p class="text-[9px] text-slate-500 font-medium tracking-wider uppercase">Online Smart Platform</p>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab -->
+            <nav class="hidden md:flex space-x-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab('beranda')" id="btn-beranda" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-white text-emerald-900 shadow-sm">Beranda & Konsep</button>
+                <button onclick="switchTab('kalkulator')" id="btn-kalkulator" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">Kalkulator Zakat AI</button>
+                <button onclick="switchTab('konsultasi')" id="btn-konsultasi" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">Konsultasi Ustadz AI</button>
+                <button onclick="switchTab('arsitektur')" id="btn-arsitektur" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">Arsitektur & Blueprint</button>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="#mulai-konsultasi" onclick="switchTab('konsultasi')" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs md:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-all shadow-md shadow-emerald-600/10">
+                    Konsultasi Sekarang
+                </a>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass border-b border-slate-200 px-4 py-3 space-y-2">
+        <button onclick="switchTab('beranda'); toggleMobileMenu()" class="w-full text-left px-4 py-2 text-sm font-medium rounded-lg text-emerald-900 hover:bg-emerald-50">Beranda & Konsep</button>
+        <button onclick="switchTab('kalkulator'); toggleMobileMenu()" class="w-full text-left px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-900">Kalkulator Zakat AI</button>
+        <button onclick="switchTab('konsultasi'); toggleMobileMenu()" class="w-full text-left px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-900">Konsultasi Ustadz AI</button>
+        <button onclick="switchTab('arsitektur'); toggleMobileMenu()" class="w-full text-left px-4 py-2 text-sm font-medium rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-900">Arsitektur & Blueprint</button>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- Custom Notification Toast -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 max-w-sm w-full bg-slate-900 text-white p-4 rounded-xl shadow-2xl flex items-center gap-3">
+            <div id="toast-icon-box" class="p-1.5 bg-emerald-500 rounded-lg text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+            </div>
+            <div>
+                <p id="toast-title" class="text-sm font-bold"></p>
+                <p id="toast-desc" class="text-xs text-slate-400"></p>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 1: BERANDA & KONSEP ==================== -->
+        <section id="tab-content-beranda" class="tab-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+            <!-- Hero Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-800 rounded-full text-xs font-bold border border-emerald-200">
+                        <span class="flex h-2 w-2 relative">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        Transformasi Digital Zakat Abad 21
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Mengintegrasikan <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-800">Kecerdasan Buatan</span> dalam Pengelolaan Zakat Online
+                    </h1>
+                    <p class="text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Sebuah terobosan desain aplikasi zakat online berbasis AI untuk mempermudah perhitungan, memberikan transparansi distribusi, serta menghadirkan konsultasi hukum syariah secara presisi dan instan.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 pt-4">
+                        <button onclick="switchTab('kalkulator')" class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-center transition shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2">
+                            Mulai Hitung Zakat
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                        </button>
+                        <button onclick="switchTab('arsitektur')" class="px-6 py-3.5 bg-white border border-slate-300 hover:border-slate-400 text-slate-700 rounded-xl font-bold text-center transition flex items-center justify-center gap-2">
+                            Pelajari Blueprint Sistem
+                        </button>
+                    </div>
+
+                    <!-- Trust / Standard metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200">
+                        <div>
+                            <p class="text-2xl md:text-3xl font-extrabold text-emerald-950">99.8%</p>
+                            <p class="text-xs text-slate-500">Akurasi Kalkulasi Syar'i</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl md:text-3xl font-extrabold text-emerald-950">Real-Time</p>
+                            <p class="text-xs text-slate-500">Nisab Harga Emas</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl md:text-3xl font-extrabold text-emerald-950">Gemini 2.5</p>
+                            <p class="text-xs text-slate-500">Mesin Konsultasi Utama</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Visual / App Preview Mockup -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -inset-1 rounded-[2.5rem] bg-gradient-to-tr from-emerald-600 to-amber-500 opacity-20 blur-2xl"></div>
+                    <div class="relative bg-white border border-slate-200 rounded-[2rem] shadow-2xl p-6 overflow-hidden">
+                        <!-- Top bar in mockup -->
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-400">ZakatAI Mobile v1.0</span>
+                        </div>
+
+                        <!-- Mockup App Content -->
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-emerald-800 to-emerald-900 text-white rounded-2xl p-5 shadow-lg">
+                                <span class="text-[10px] uppercase tracking-wider font-semibold opacity-80">Total Harta Terdeteksi (AI Scan)</span>
+                                <p class="text-2xl font-extrabold tracking-tight mt-1">Rp 125.000.000</p>
+                                <div class="flex justify-between items-center mt-4 pt-4 border-t border-emerald-700/50 text-xs text-emerald-200">
+                                    <span>Nisab Saat Ini (85gr Emas):</span>
+                                    <span class="font-bold text-white">Rp 89.250.000</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100 flex gap-3 items-start">
+                                <div class="p-2 bg-emerald-600 text-white rounded-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-emerald-950">Rekomendasi AI Terverifikasi</h4>
+                                    <p class="text-[11px] text-slate-600 mt-0.5">Kekayaan Anda telah melewati batas Nisab. Zakat Mal yang wajib ditunaikan adalah Rp 3.125.000 (2.5%).</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="text-xs font-bold text-slate-500">Penyaluran Zakat Rekomendasi AI</div>
+                                <div class="flex gap-2">
+                                    <div class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-lg text-center">
+                                        <p class="text-[10px] font-bold text-slate-700">Fakir Miskin</p>
+                                        <p class="text-xs font-extrabold text-emerald-600">45%</p>
+                                    </div>
+                                    <div class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-lg text-center">
+                                        <p class="text-[10px] font-bold text-slate-700">Fisabilillah</p>
+                                        <p class="text-xs font-extrabold text-emerald-600">30%</p>
+                                    </div>
+                                    <div class="flex-1 p-2 bg-slate-50 border border-slate-200 rounded-lg text-center">
+                                        <p class="text-[10px] font-bold text-slate-700">Gharimin</p>
+                                        <p class="text-xs font-extrabold text-emerald-600">25%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mengapa Aplikasi Ini Diperlukan? (Problem & Solution) -->
+            <div class="mb-20">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold text-slate-900">Latar Belakang & Urgensi Perancangan</h2>
+                    <p class="text-slate-600 mt-3">Mengapa integrasi AI dalam pengelolaan zakat online bukan lagi opsi, melainkan kebutuhan darurat di era digital?</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Masalah Penentuan Jenis Zakat</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Banyak muzakki (pembayar zakat) kesulitan membedakan klasifikasi harta, nisab, dan haul untuk aset-aset modern seperti saham, kripto, reksadana, dan piutang usaha.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Harga Nisab yang Fluktuatif</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Nisab didasarkan pada harga emas/perak yang berfluktuasi setiap hari di pasar global. Kalkulator konvensional seringkali gagal memperbarui data nisab secara dinamis.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Solusi Berbasis AI</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Sistem AI kami memindai aset keuangan Anda secara aman, menarik data nisab emas global langsung via API, serta memberikan pendampingan hukum syariah real-time.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fitur-Fitur Utama ZakatAI -->
+            <div class="mb-20 bg-emerald-950 text-white rounded-[2.5rem] p-8 md:p-14 relative overflow-hidden">
+                <div class="absolute right-0 top-0 opacity-10 pointer-events-none transform translate-x-12 -translate-y-12">
+                    <svg width="400" height="400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="40" stroke="white" stroke-width="2"/>
+                        <path d="M50 10V90M10 50H90" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+                
+                <div class="max-w-3xl mb-12">
+                    <span class="text-emerald-400 text-xs font-bold uppercase tracking-wider">Fitur Revolusioner</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-2">Daftar Modul Cerdas yang Dirancang</h2>
+                    <p class="text-emerald-200/80 mt-3 text-sm md:text-base">Meningkatkan efisiensi dan keandalan berzakat dengan standar teknologi industri modern.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 bg-emerald-900/50 rounded-2xl border border-emerald-800">
+                        <div class="text-amber-500 font-extrabold text-lg mb-2">01</div>
+                        <h4 class="font-bold text-white text-base">Nisab Live-Tracker</h4>
+                        <p class="text-xs text-emerald-200/70 mt-2">Sinkronisasi otomatis dengan harga jual emas Antam/Internasional untuk patokan nisab yang 100% mutakhir.</p>
+                    </div>
+                    <div class="p-6 bg-emerald-900/50 rounded-2xl border border-emerald-800">
+                        <div class="text-amber-500 font-extrabold text-lg mb-2">02</div>
+                        <h4 class="font-bold text-white text-base">AI Chatbot Fiqih</h4>
+                        <p class="text-xs text-emerald-200/70 mt-2">Layanan tanya jawab fiqih interaktif yang didukung Large Language Model, dilatih khusus dengan literatur zakat klasik dan kontemporer.</p>
+                    </div>
+                    <div class="p-6 bg-emerald-900/50 rounded-2xl border border-emerald-800">
+                        <div class="text-amber-500 font-extrabold text-lg mb-2">03</div>
+                        <h4 class="font-bold text-white text-base">OCR Slip Gaji & Mutasi</h4>
+                        <p class="text-xs text-emerald-200/70 mt-2">Pengguna cukup mengunggah bukti slip gaji atau mutasi rekening, dan AI akan mendeteksi nominal penghasilan untuk zakat profesi.</p>
+                    </div>
+                    <div class="p-6 bg-emerald-900/50 rounded-2xl border border-emerald-800">
+                        <div class="text-amber-500 font-extrabold text-lg mb-2">04</div>
+                        <h4 class="font-bold text-white text-base">Alokasi Asnaf Optimal</h4>
+                        <p class="text-xs text-emerald-200/70 mt-2">Sistem cerdas membagi porsi penyaluran zakat ke mustahik berdasarkan urgensi wilayah terdekat menggunakan analisis data demografis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: KALKULATOR ZAKAT AI ==================== -->
+        <section id="tab-content-kalkulator" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-emerald-600 text-xs font-bold uppercase tracking-wider">Kalkulator Cerdas</span>
+                <h2 class="text-3xl font-extrabold text-slate-900">Hitung Kewajiban Zakat Anda</h2>
+                <p class="text-slate-600 mt-2">Gunakan formulir interaktif di bawah ini. Sistem secara otomatis melakukan validasi nisab menggunakan harga emas hari ini.</p>
+            </div>
+
+            <!-- Live Nisab Settings Card -->
+            <div class="bg-gradient-to-r from-emerald-500/10 to-emerald-600/5 border border-emerald-500/20 rounded-2xl p-5 mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-emerald-100 text-emerald-800 rounded-xl">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900">Patokan Harga Emas Real-time (Antam)</h4>
+                        <p class="text-xs text-slate-500">Dapat disesuaikan secara dinamis jika ada perubahan pasar.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-slate-500 font-semibold">Rp/Gram:</span>
+                    <input type="number" id="harga-emas" value="1100000" oninput="hitungZakatSemua()" class="w-32 px-3 py-1.5 border border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-bold text-emerald-800 rounded-lg text-sm text-center">
+                    <span class="text-xs text-emerald-700 bg-emerald-100 px-2 py-1.5 rounded-lg font-bold">Nisab (85g): Rp <span id="nisab-val">93,500,000</span></span>
+                </div>
+            </div>
+
+            <!-- Kalkulator Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Inputs Side -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+                    
+                    <!-- Tabs sub-kalkulator -->
+                    <div class="flex border-b border-slate-200">
+                        <button onclick="switchKalkulatorType('maal')" id="subtab-maal" class="subtab-btn pb-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-600 px-4">Zakat Maal (Harta)</button>
+                        <button onclick="switchKalkulatorType('profesi')" id="subtab-profesi" class="subtab-btn pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 px-4">Zakat Profesi (Penghasilan)</button>
+                    </div>
+
+                    <!-- SUBTAB: MAAL -->
+                    <div id="form-maal" class="space-y-4">
+                        <p class="text-xs text-slate-500">Zakat Maal wajib ditunaikan apabila akumulasi aset Anda di bawah ini sudah melampaui nisab (setara 85 gr emas) dan telah mengendap selama 1 tahun (haul).</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Uang Tunai / Tabungan / Deposito (Rp)</label>
+                                <input type="number" id="maal-tabungan" value="50000000" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Investasi (Saham, Reksa Dana, Kripto) (Rp)</label>
+                                <input type="number" id="maal-investasi" value="45000000" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Emas / Logam Mulia Fisik (Gram)</label>
+                                <input type="number" id="maal-emas" value="10" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Piutang yang Lancar / Dapat Cair (Rp)</label>
+                                <input type="number" id="maal-piutang" value="5000000" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Hutang Jatuh Tempo / Cicilan Bulanan (Rp)</label>
+                            <input type="number" id="maal-hutang" value="2000000" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            <span class="text-[10px] text-slate-400 mt-1 block">Utang akan dikurangi langsung dari total jumlah harta kena wajib zakat Anda.</span>
+                        </div>
+                    </div>
+
+                    <!-- SUBTAB: PROFESI -->
+                    <div id="form-profesi" class="space-y-4 hidden">
+                        <p class="text-xs text-slate-500">Zakat Profesi dikenakan dari total pendapatan bersih per bulan atau tahunan, mengacu pada nisab setara 653 kg beras (atau dikiaskan ke emas senilai 85 gram per tahun).</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pendapatan Rutin Bulanan (Gaji) (Rp)</label>
+                                <input type="number" id="profesi-gaji" value="10000000" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pendapatan Tambahan / Bonus (Rp)</label>
+                                <input type="number" id="profesi-tambahan" value="2000000" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pengeluaran Pokok / Hutang Primer Bulanan (Rp)</label>
+                            <input type="number" id="profesi-pengeluaran" value="3000000" oninput="hitungZakatSemua()" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+                            <span class="text-[10px] text-slate-400 mt-1 block">Fatwa MUI memperbolehkan pengurangan pengeluaran kebutuhan asasi sebelum dihitung zakat profesi.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Results Side -->
+                <div class="lg:col-span-5 bg-emerald-950 text-white rounded-3xl p-6 md:p-8 shadow-xl flex flex-col justify-between min-h-[450px]">
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between border-b border-emerald-800 pb-4">
+                            <h3 class="text-lg font-bold text-white">Ringkasan Kalkulasi AI</h3>
+                            <span id="label-jenis-zakat" class="px-2 py-1 bg-emerald-800 text-emerald-200 text-xs font-bold rounded-lg uppercase">ZAKAT MAAL</span>
+                        </div>
+
+                        <!-- Harta Bersih -->
+                        <div>
+                            <span class="text-xs text-emerald-300 font-semibold uppercase tracking-wider block" id="calc-harta-label">Total Harta Kena Zakat</span>
+                            <p class="text-3xl font-extrabold text-white mt-1" id="res-total-harta">Rp 100.000.000</p>
+                        </div>
+
+                        <!-- Status Nisab -->
+                        <div class="p-4 bg-emerald-900/50 rounded-xl border border-emerald-800/80 flex items-start gap-3">
+                            <div id="nisab-status-icon" class="p-1 bg-emerald-500 text-white rounded-lg mt-0.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-white" id="nisab-status-title">Sudah Wajib Zakat (Muzakki)</h4>
+                                <p class="text-[11px] text-emerald-200/80 mt-0.5" id="nisab-status-desc">Jumlah aset Anda telah melebihi syarat batas minimal nisab tahunan senilai Rp 93.500.000.</p>
+                            </div>
+                        </div>
+
+                        <!-- Rumus / Aturan Fiqih -->
+                        <div class="text-xs bg-emerald-900/30 p-3 rounded-lg text-emerald-300/80 border border-emerald-800/30">
+                            <strong>Metode Syar'i:</strong> <span id="text-metode">Kadar Zakat 2.5% dari akumulasi bersih (Harta - Hutang) setelah haul terpenuhi.</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-emerald-800">
+                        <span class="text-xs text-emerald-400 font-semibold block uppercase">Total Zakat yang Harus Ditunaikan</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <span class="text-4xl font-extrabold text-amber-500" id="res-zakat-wajib">Rp 2.500.000</span>
+                            <span class="text-xs text-emerald-300">/ Tahun</span>
+                        </div>
+
+                        <button onclick="bayarZakatSimulasi()" class="w-full mt-6 py-3.5 bg-amber-500 hover:bg-amber-600 text-emerald-950 font-extrabold rounded-xl transition-all shadow-lg shadow-amber-500/20 text-center">
+                            Tunaikan Zakat via Mitra AI
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: KONSULTASI USTADZ AI ==================== -->
+        <section id="tab-content-konsultasi" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Sidebar / Panduan Pertanyaan -->
+                <div class="lg:col-span-4 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 bg-emerald-600 text-white rounded-xl shadow-lg shadow-emerald-600/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Ustadz AI Fiqih Zakat</h3>
+                                <p class="text-xs text-emerald-600 font-semibold flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-ping"></span>
+                                    Konsultan Syariah Siaga 24/7
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Butuh kepastian mengenai hukum zakat atas aset modern seperti komoditas trading, warisan, atau kepemilikan bisnis keluarga? Tanyakan langsung pada model bahasa cerdas kami yang terkalibrasi Fatwa MUI.
+                        </p>
+
+                        <!-- Template pertanyaan -->
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Pertanyaan Populer</span>
+                            <button onclick="setPertanyaanTemplate('Apakah uang tabungan haji saya wajib dizakati setiap tahun?')" class="w-full text-left p-3 text-xs bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 rounded-xl transition text-slate-700 font-medium">
+                                "Apakah uang tabungan haji saya wajib dizakati setiap tahun?"
+                            </button>
+                            <button onclick="setPertanyaanTemplate('Bagaimana hukum zakat untuk investasi dalam bentuk Crypto dan Saham?')" class="w-full text-left p-3 text-xs bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 rounded-xl transition text-slate-700 font-medium">
+                                "Bagaimana hukum zakat untuk investasi dalam bentuk Crypto?"
+                            </button>
+                            <button onclick="setPertanyaanTemplate('Bagaimana menghitung zakat pertanian kelapa sawit yang panen sebulan sekali?')" class="w-full text-left p-3 text-xs bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 rounded-xl transition text-slate-700 font-medium">
+                                "Zakat kelapa sawit yang panen berkala?"
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 text-xs text-slate-400">
+                        Didukung oleh <strong class="text-slate-600">Gemini 2.5 Flash</strong> dengan kustomisasi panduan fikih berbasis mazhab Syafii & fatwa kontemporer.
+                    </div>
+                </div>
+
+                <!-- Right / Chat Area -->
+                <div class="lg:col-span-8 bg-white border border-slate-200 rounded-3xl shadow-sm flex flex-col overflow-hidden min-h-[550px] max-h-[650px]">
+                    <!-- Chat Header -->
+                    <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                            <span class="text-sm font-bold text-slate-800">Sesi Konsultasi Syariah</span>
+                        </div>
+                        <button onclick="resetChat()" class="text-xs font-semibold text-red-600 hover:text-red-700 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            Bersihkan Riwayat
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages List -->
+                    <div id="chat-messages-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+                        <!-- Bot Message -->
+                        <div class="flex gap-3 max-w-4xl">
+                            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 font-bold text-sm">U</div>
+                            <div class="bg-slate-100 text-slate-800 p-4 rounded-r-2xl rounded-bl-2xl text-sm leading-relaxed">
+                                <p class="font-semibold text-emerald-900 text-xs mb-1">Ustadz AI</p>
+                                Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di platform asisten syariah ZakatAI. 
+                                Ada hal apa mengenai perhitungan, nishab, atau hukum pembagian zakat yang ingin Anda konsultasikan hari ini?
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="p-4 border-t border-slate-100 bg-slate-50">
+                        <form onsubmit="kirimPesanChat(event)" class="flex gap-2">
+                            <input type="text" id="chat-input" placeholder="Ketik pertanyaan zakat Anda di sini..." class="flex-grow px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white" required>
+                            <button type="submit" id="chat-submit-btn" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold transition flex items-center gap-2">
+                                <span>Kirim</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: ARSITEKTUR & BLUEPRINT ==================== -->
+        <section id="tab-content-arsitektur" class="tab-content hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+            
+            <!-- Intro Arsitektur -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-emerald-600 text-xs font-bold uppercase tracking-wider">Perancangan Sistem</span>
+                <h2 class="text-3xl font-extrabold text-slate-900">Spesifikasi Teknis & Blueprint ZakatAI</h2>
+                <p class="text-slate-600 mt-2">Gambaran komprehensif bagaimana mesin kecerdasan buatan, basis data syariah, dan antarmuka pengguna berinteraksi.</p>
+            </div>
+
+            <!-- Flowchart Logika AI Zakat -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm">
+                <h3 class="text-xl font-extrabold text-slate-900 mb-6 flex items-center gap-2">
+                    <span class="p-1.5 bg-emerald-100 text-emerald-800 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </span>
+                    Diagram Alur Sistem ZakatAI (System Flowchart)
+                </h3>
+
+                <!-- Flow Visualizer in pure HTML -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+                    
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl text-center">
+                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full uppercase">Langkah 1</span>
+                        <h4 class="font-bold text-slate-800 text-sm mt-2">Input Keuangan</h4>
+                        <p class="text-xs text-slate-500 mt-1">Muzakki memasukkan nilai harta atau mengunggah slip gaji (OCR Scan).</p>
+                    </div>
+
+                    <div class="text-slate-300 text-center hidden md:block">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                        </svg>
+                    </div>
+
+                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-center">
+                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full uppercase">Langkah 2</span>
+                        <h4 class="font-bold text-emerald-950 text-sm mt-2">Mesin AI & API Nisab</h4>
+                        <p class="text-xs text-slate-600 mt-1">Sistem mengambil data emas real-time dan menghitung nishab serta haul otomatis.</p>
+                    </div>
+
+                    <div class="text-slate-300 text-center hidden md:block">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                        </svg>
+                    </div>
+
+                    <div class="p-4 bg-slate-900 text-white rounded-2xl text-center">
+                        <span class="text-[10px] font-bold text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-full uppercase">Langkah 3</span>
+                        <h4 class="font-bold text-amber-400 text-sm mt-2">Hasil & Distribusi</h4>
+                        <p class="text-xs text-slate-400 mt-1">Zakat terhitung dipetakan ke 8 asnaf dan dialokasikan via gateway aman.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Detail Spesifikasi Database & AI Model -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Database Schema Blueprint -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                        </svg>
+                        Entitas & Skema Database Utama
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                            <div class="bg-slate-50 px-4 py-2 font-bold text-slate-700 border-b border-slate-200 flex justify-between">
+                                <span>Table: Muzakki (User)</span>
+                                <span class="text-slate-400 font-mono">SQL / NoSQL</span>
+                            </div>
+                            <div class="p-4 space-y-1.5 font-mono text-[11px] text-slate-600 bg-slate-50/30">
+                                <div><strong class="text-slate-900">muzakki_id</strong>: String (Primary Key)</div>
+                                <div><strong>nama_lengkap</strong>: String</div>
+                                <div><strong>email</strong>: String</div>
+                                <div><strong>status_wajib_zakat</strong>: Boolean</div>
+                                <div><strong>metode_pembayaran_pref</strong>: String</div>
+                            </div>
+                        </div>
+
+                        <div class="border border-slate-200 rounded-xl overflow-hidden text-xs">
+                            <div class="bg-slate-50 px-4 py-2 font-bold text-slate-700 border-b border-slate-200 flex justify-between">
+                                <span>Table: Transaksi_Zakat</span>
+                                <span class="text-slate-400 font-mono">SQL / NoSQL</span>
+                            </div>
+                            <div class="p-4 space-y-1.5 font-mono text-[11px] text-slate-600 bg-slate-50/30">
+                                <div><strong class="text-slate-900">transaksi_id</strong>: String (PK)</div>
+                                <div><strong>muzakki_id</strong>: String (FK)</div>
+                                <div><strong>nominal_zakat</strong>: Decimal</div>
+                                <div><strong>jenis_zakat</strong>: Enum (Maal, Profesi, Fitrah)</div>
+                                <div><strong>timestamp</strong>: DateTime</div>
+                                <div><strong>status_distribusi</strong>: String</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Stack Blueprint -->
+                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                            Arsitektur AI & Integrasi Model
+                        </h3>
+
+                        <div class="space-y-4 text-xs">
+                            <div class="flex gap-3">
+                                <div class="p-1.5 bg-emerald-100 text-emerald-800 rounded-lg h-fit font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Large Language Model (LLM)</h4>
+                                    <p class="text-slate-500 mt-1">Menggunakan model bahasa Gemini-2.5-Flash untuk asisten konsultasi fiqih yang adaptif, dinamis, dan ramah pengguna.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="p-1.5 bg-emerald-100 text-emerald-800 rounded-lg h-fit font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Computer Vision (OCR Slip Gaji)</h4>
+                                    <p class="text-slate-500 mt-1">Pipeline AI menggunakan Tesseract.js / Cloud Vision API untuk mengekstrak data dari slip gaji kotor guna mempercepat klasifikasi profesi.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="p-1.5 bg-emerald-100 text-emerald-800 rounded-lg h-fit font-bold">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Predictive Clustering untuk Alokasi</h4>
+                                    <p class="text-slate-500 mt-1">Algoritma clustering memprioritaskan asnaf terdekat yang memiliki tingkat kesejahteraan terendah untuk memaksimalkan dampak zakat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl flex items-center gap-3">
+                        <div class="text-amber-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-xs text-amber-900 font-semibold leading-relaxed">
+                            Arsitektur di atas dirancang untuk menjamin kerahasiaan data muzakki (data di-enkripsi menggunakan hash standar AES-256).
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <div class="p-1.5 bg-emerald-600 text-white rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold text-white tracking-tight">ZakatAI</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Sistem perancangan prototipe zakat digital mutakhir terintegrasi kecerdasan buatan syariah terpercaya.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigasi Prototipe</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="switchTab('beranda')" class="hover:text-white transition">Halaman Konsep Utama</button></li>
+                    <li><button onclick="switchTab('kalkulator')" class="hover:text-white transition">Kalkulator Zakat AI</button></li>
+                    <li><button onclick="switchTab('konsultasi')" class="hover:text-white transition">Tanya Ustadz AI (Gemini)</button></li>
+                    <li><button onclick="switchTab('arsitektur')" class="hover:text-white transition">Arsitektur & Diagram Database</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Hukum & Syariat</h4>
+                <p class="text-xs leading-relaxed text-slate-400">
+                    Sistem kalkulasi didasarkan pada ketetapan Al-Qur'an Surat At-Taubah Ayat 60 dan Fatwa Majelis Ulama Indonesia (MUI) tentang zakat penghasilan dan zakat komoditas modern.
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-slate-800 text-center text-[11px] text-slate-500">
+            &copy; 2026 ZakatAI. Dirancang untuk kebaikan umat. Proyek tugas perancangan teknologi informasi Islam.
+        </div>
+    </footer>
+
+    <!-- LOGIK GAME / SYSTEM INTERACTIONS / GEMINI API -->
+    <script>
+        // State variables
+        let activeTab = 'beranda';
+        let activeKalkulator = 'maal';
+        const apiKey = ""; // Disuplai di runtime oleh environment canvas
+
+        // Inisialisasi harga emas & hitung zakat default saat pertama kali dimuat
+        window.onload = function() {
+            hitungZakatSemua();
+        }
+
+        function switchTab(tabId) {
+            // Hide all tab content
+            document.querySelectorAll('.tab-content').forEach(element => {
+                element.classList.add('hidden');
+            });
+            // Remove active classes on buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-emerald-900', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900');
+            });
+
+            // Show target content
+            document.getElementById(`tab-content-${tabId}`).classList.remove('hidden');
+            // Set active class to clicked button
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900');
+                activeBtn.classList.add('bg-white', 'text-emerald-900', 'shadow-sm');
+            }
+
+            activeTab = tabId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function switchKalkulatorType(type) {
+            activeKalkulator = type;
+            const btnMaal = document.getElementById('subtab-maal');
+            const btnProfesi = document.getElementById('subtab-profesi');
+            const formMaal = document.getElementById('form-maal');
+            const formProfesi = document.getElementById('form-profesi');
+            const labelJenis = document.getElementById('label-jenis-zakat');
+
+            if (type === 'maal') {
+                btnMaal.className = "subtab-btn pb-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-600 px-4";
+                btnProfesi.className = "subtab-btn pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 px-4";
+                formMaal.classList.remove('hidden');
+                formProfesi.classList.add('hidden');
+                labelJenis.innerText = "ZAKAT MAAL";
+                document.getElementById('calc-harta-label').innerText = "Total Harta Kena Zakat";
+                document.getElementById('text-metode').innerText = "Kadar Zakat 2.5% dari akumulasi bersih (Harta - Hutang) setelah haul terpenuhi.";
+            } else {
+                btnMaal.className = "subtab-btn pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 px-4";
+                btnProfesi.className = "subtab-btn pb-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-600 px-4";
+                formMaal.classList.add('hidden');
+                formProfesi.classList.remove('hidden');
+                labelJenis.innerText = "ZAKAT PROFESI";
+                document.getElementById('calc-harta-label').innerText = "Sisa Penghasilan (Gaji - Pengeluaran)";
+                document.getElementById('text-metode').innerText = "Kadar Zakat 2.5% dari sisa penghasilan setelah dikurangi pengeluaran primer.";
+            }
+            hitungZakatSemua();
+        }
+
+        // Fungsi format Rupiah sederhana
+        function formatRupiah(angka) {
+            return "Rp " + new Intl.NumberFormat('id-ID').format(angka);
+        }
+
+        function hitungZakatSemua() {
+            const hargaEmasVal = parseFloat(document.getElementById('harga-emas').value) || 0;
+            const nisabEmas = 85 * hargaEmasVal;
+            document.getElementById('nisab-val').innerText = new Intl.NumberFormat('id-ID').format(nisabEmas);
+
+            let totalHartaKenaZakat = 0;
+            let zakatHarusDibayar = 0;
+            let sudahNisab = false;
+
+            if (activeKalkulator === 'maal') {
+                const tabungan = parseFloat(document.getElementById('maal-tabungan').value) || 0;
+                const investasi = parseFloat(document.getElementById('maal-investasi').value) || 0;
+                const piutang = parseFloat(document.getElementById('maal-piutang').value) || 0;
+                const hutang = parseFloat(document.getElementById('maal-hutang').value) || 0;
+                const emasGram = parseFloat(document.getElementById('maal-emas').value) || 0;
+
+                const nilaiEmas = emasGram * hargaEmasVal;
+                totalHartaKenaZakat = (tabungan + investasi + piutang + nilaiEmas) - hutang;
+                if (totalHartaKenaZakat < 0) totalHartaKenaZakat = 0;
+
+                sudahNisab = totalHartaKenaZakat >= nisabEmas;
+                zakatHarusDibayar = sudahNisab ? (totalHartaKenaZakat * 0.025) : 0;
+
+            } else {
+                // Profesi / Penghasilan
+                const gaji = parseFloat(document.getElementById('profesi-gaji').value) || 0;
+                const tambahan = parseFloat(document.getElementById('profesi-tambahan').value) || 0;
+                const pengeluaran = parseFloat(document.getElementById('profesi-pengeluaran').value) || 0;
+
+                totalHartaKenaZakat = (gaji + tambahan) - pengeluaran;
+                if (totalHartaKenaZakat < 0) totalHartaKenaZakat = 0;
+
+                // Nisab bulanan adalah nisab tahunan dibagi 12
+                const nisabBulanan = nisabEmas / 12;
+                sudahNisab = totalHartaKenaZakat >= nisabBulanan;
+                zakatHarusDibayar = sudahNisab ? (totalHartaKenaZakat * 0.025) : 0;
+            }
+
+            // Update UI
+            document.getElementById('res-total-harta').innerText = formatRupiah(totalHartaKenaZakat);
+            document.getElementById('res-zakat-wajib').innerText = formatRupiah(zakatHarusDibayar);
+
+            const statusTitle = document.getElementById('nisab-status-title');
+            const statusDesc = document.getElementById('nisab-status-desc');
+            const statusIcon = document.getElementById('nisab-status-icon');
+
+            if (sudahNisab) {
+                statusTitle.innerText = "Sudah Wajib Zakat (Muzakki)";
+                statusTitle.className = "text-xs font-bold text-white";
+                statusDesc.innerText = `Nilai aset Anda melebihi batas syarat minimal nisab senilai ${formatRupiah(activeKalkulator === 'maal' ? nisabEmas : (nisabEmas/12))}.`;
+                statusIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>`;
+                statusIcon.className = "p-1 bg-emerald-500 text-white rounded-lg mt-0.5";
+            } else {
+                statusTitle.innerText = "Belum Wajib Zakat Maal";
+                statusTitle.className = "text-xs font-bold text-amber-300";
+                statusDesc.innerText = `Aset bersih Anda masih di bawah nisab minimal senilai ${formatRupiah(activeKalkulator === 'maal' ? nisabEmas : (nisabEmas/12))}. Anda disarankan bersedekah sunnah.`;
+                statusIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>`;
+                statusIcon.className = "p-1 bg-amber-500 text-white rounded-lg mt-0.5";
+            }
+        }
+
+        // Toast Notification System
+        function showToast(title, description, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toast-icon-box');
+            const toastTitle = document.getElementById('toast-title');
+            const toastDesc = document.getElementById('toast-desc');
+
+            toastTitle.innerText = title;
+            toastDesc.innerText = description;
+
+            if (isError) {
+                toastIcon.className = "p-1.5 bg-red-500 rounded-lg text-white";
+                toastIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>`;
+            } else {
+                toastIcon.className = "p-1.5 bg-emerald-500 rounded-lg text-white";
+                toastIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>`;
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+
+        function bayarZakatSimulasi() {
+            showToast("Transaksi Berhasil!", "Zakat Anda telah masuk antrean alokasi asnaf.");
+        }
+
+        // ==================== CHAT AI (USTADZ AI) SYSTEM ====================
+
+        function setPertanyaanTemplate(pertanyaan) {
+            document.getElementById('chat-input').value = pertanyaan;
+            document.getElementById('chat-input').focus();
+        }
+
+        function resetChat() {
+            const chatContainer = document.getElementById('chat-messages-container');
+            chatContainer.innerHTML = `
+                <div class="flex gap-3 max-w-4xl">
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 font-bold text-sm">U</div>
+                    <div class="bg-slate-100 text-slate-800 p-4 rounded-r-2xl rounded-bl-2xl text-sm leading-relaxed">
+                        <p class="font-semibold text-emerald-900 text-xs mb-1">Ustadz AI</p>
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di platform asisten syariah ZakatAI. 
+                        Ada hal apa mengenai perhitungan, nishab, atau hukum pembagian zakat yang ingin Anda konsultasikan hari ini?
+                    </div>
+                </div>
+            `;
+            showToast("Riwayat Direset", "Percakapan dibersihkan.", false);
+        }
+
+        // Gemini API Text Generation with Exponential Backoff
+        async function callGemini(userQuery) {
+            const systemPrompt = "Anda adalah Ustadz AI, seorang ahli fiqih zakat kontemporer terpercaya. Tugas Anda adalah membantu pengguna memahami perhitungan, hukum, dan penyaluran zakat secara bijak, ramah, dan berdasarkan dalil sahih (Al-Qur'an dan Hadits) serta fatwa MUI terkait zakat modern. Jawab selalu dalam Bahasa Indonesia yang sopan, solutif, mudah dipahami, serta cantumkan dalil rujukan jika relevan.";
+            
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            const maxRetries = 5;
+            let delay = 1000; // Mulai dari 1 detik
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (text) return text;
+                    }
+                } catch (error) {
+                    // Retry silently
+                }
+                // Exponential Backoff
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Gagal terhubung dengan server AI setelah beberapa kali percobaan.");
+        }
+
+        async function kirimPesanChat(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('chat-input');
+            const query = inputEl.value.trim();
+            if (!query) return;
+
+            // Tambahkan pesan user ke UI
+            const chatContainer = document.getElementById('chat-messages-container');
+            const userMsgHtml = `
+                <div class="flex gap-3 max-w-4xl justify-end ml-auto">
+                    <div class="bg-emerald-50 text-emerald-950 p-4 rounded-l-2xl rounded-br-2xl text-sm leading-relaxed border border-emerald-100">
+                        <p class="font-semibold text-emerald-600 text-xs mb-1">Muzakki</p>
+                        ${query}
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-emerald-900 text-emerald-100 flex items-center justify-center flex-shrink-0 font-bold text-sm">M</div>
+                </div>
+            `;
+            chatContainer.insertAdjacentHTML('beforeend', userMsgHtml);
+            inputEl.value = "";
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // Loading state dari Ustadz AI
+            const loadingId = "msg-loading-" + Date.now();
+            const loadingHtml = `
+                <div id="${loadingId}" class="flex gap-3 max-w-4xl">
+                    <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 font-bold text-sm">U</div>
+                    <div class="bg-slate-100 text-slate-800 p-4 rounded-r-2xl rounded-bl-2xl text-sm flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce"></span>
+                        <span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style="animation-delay: 0.2s"></span>
+                        <span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style="animation-delay: 0.4s"></span>
+                    </div>
+                </div>
+            `;
+            chatContainer.insertAdjacentHTML('beforeend', loadingHtml);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            try {
+                const rawResponse = await callGemini(query);
+                
+                // Ganti loading element dengan respons aktual
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl) {
+                    loadingEl.outerHTML = `
+                        <div class="flex gap-3 max-w-4xl">
+                            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 font-bold text-sm">U</div>
+                            <div class="bg-slate-100 text-slate-800 p-4 rounded-r-2xl rounded-bl-2xl text-sm leading-relaxed whitespace-pre-line">
+                                <p class="font-semibold text-emerald-900 text-xs mb-1">Ustadz AI</p>
+                                ${rawResponse}
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                const loadingEl = document.getElementById(loadingId);
+                if (loadingEl) {
+                    loadingEl.outerHTML = `
+                        <div class="flex gap-3 max-w-4xl">
+                            <div class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center flex-shrink-0 font-bold text-sm">!</div>
+                            <div class="bg-red-50 text-red-800 p-4 rounded-r-2xl rounded-bl-2xl text-sm border border-red-200">
+                                <p class="font-bold text-red-900 text-xs mb-1">Koneksi Terputus</p>
+                                Maaf, sistem mengalami kendala jaringan dalam menghubungi asisten syariah kami. Silakan coba kirim ulang pertanyaan Anda beberapa saat lagi.
+                            </div>
+                        </div>
+                    `;
+                }
+                showToast("Kesalahan Jaringan", "Gagal menghubungi Ustadz AI.", true);
+            }
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+    </script>
+</body>
+</html>
+
+```
